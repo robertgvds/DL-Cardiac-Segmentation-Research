@@ -1,0 +1,35 @@
+{
+  "num_folds": 5,
+  "target_spacing_mm": 1.0,
+  "patch_size": 256,
+  "heart_crop_jitter_px": 36,
+  "finetune_epochs": 60,
+  "co_finetune_epochs": 45,
+  "warmup_epochs": 5,
+  "batch_size": 16,
+  "encoder_lr": 3e-05,
+  "decoder_lr": 0.00015,
+  "min_lr_ratio": 0.02,
+  "weight_decay": 0.0002,
+  "ce_weight": 0.45,
+  "dice_weight": 0.55,
+  "class_weights": [
+    0.5,
+    1.5,
+    2.0,
+    5.0,
+    1.5
+  ],
+  "hu_co_oversample": 4,
+  "hu_scar_slice_oversample": 2,
+  "tta_angles_deg": [
+    0.0,
+    -8.0,
+    8.0
+  ],
+  "seed": 42,
+  "num_workers": 2,
+  "pretrained_checkpoint": "/kaggle/input/notebooks/robertgvds/dlcs-unet-resnet34-5c/export/checkpoint_best.pth",
+  "num_hu_labeled": 10,
+  "num_cmr_train_anchor": 35
+}
