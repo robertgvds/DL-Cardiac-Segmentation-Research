@@ -20,11 +20,50 @@ from torch import nn
 LOGGER = logging.getLogger(__name__)
 
 
-def build_uxlstm_bot_from_nnunet(base_builder, *args, **kwargs) -> nn.Module:
-    """Constrói a arquitetura planejada pela nnU-Net v2 (qualquer versão) e injeta UxLSTM."""
+def build_uxlstm_bot_from_nnunet(*args, **kwargs) -> nn.Module:
+    """Constrói a arquitetura base via `get_network_from_plans` e injeta o bottleneck UxLSTM.
+
+    Aceita tanto a assinatura explícita de 6 argumentos (`architecture_class_name`,
+    `arch_init_kwargs`, `arch_init_kwargs_req_import`, `num_input_channels`,
+    `num_output_channels`, `enable_deep_supervision`) quanto assinaturas legadas
+    baseadas em `plans_manager`/`configuration_manager`.
+    """
+    from nnunetv2.utilities.get_network_from_plans import get_network_from_plans
     from src.nnunet_extensions.vision_lstm_bottleneck import UXlstmBotUNetWrapper
 
-    base_net = base_builder(*args, **kwargs)
+    if args and isinstance(args[0], str):
+        architecture_class_name = args[0]
+        arch_init_kwargs = args[1]
+        arch_init_kwargs_req_import = args[2]
+        num_input_channels = args[3]
+        num_output_channels = args[4]
+        enable_deep_supervision = args[5] if len(args) > 5 else kwargs.get("enable_deep_supervision", True)
+    elif "architecture_class_name" in kwargs:
+        architecture_class_name = kwargs["architecture_class_name"]
+        arch_init_kwargs = kwargs["arch_init_kwargs"]
+        arch_init_kwargs_req_import = kwargs["arch_init_kwargs_req_import"]
+        num_input_channels = kwargs["num_input_channels"]
+        num_output_channels = kwargs["num_output_channels"]
+        enable_deep_supervision = kwargs.get("enable_deep_supervision", True)
+    else:
+        # Fallback caso chamado com (plans_manager, configuration_manager, in_ch, out_ch, ds)
+        cfg_mgr = args[1] if len(args) > 1 else kwargs["configuration_manager"]
+        architecture_class_name = cfg_mgr.network_arch_class_name
+        arch_init_kwargs = cfg_mgr.network_arch_init_kwargs
+        arch_init_kwargs_req_import = cfg_mgr.network_arch_init_kwargs_req_import
+        num_input_channels = args[2] if len(args) > 2 else kwargs["num_input_channels"]
+        num_output_channels = args[3] if len(args) > 3 else kwargs["num_output_channels"]
+        enable_deep_supervision = args[4] if len(args) > 4 else kwargs.get("enable_deep_supervision", True)
+
+    base_net = get_network_from_plans(
+        architecture_class_name,
+        arch_init_kwargs,
+        arch_init_kwargs_req_import,
+        num_input_channels,
+        num_output_channels,
+        allow_init=True,
+        deep_supervision=enable_deep_supervision,
+    )
     return UXlstmBotUNetWrapper(base_net, expansion=2)
 
 
@@ -74,11 +113,7 @@ class _BaseUxLSTMBotTrainer(nnUNetTrainer):
 
     @staticmethod
     def build_network_architecture(*args, **kwargs) -> nn.Module:
-        return build_uxlstm_bot_from_nnunet(
-            nnUNetTrainer.build_network_architecture,
-            *args,
-            **kwargs,
-        )
+        return build_uxlstm_bot_from_nnunet(*args, **kwargs)
 
 
 class _BaseCardioMixBotTrainer(_BaseUxLSTMBotTrainer):
