@@ -20,26 +20,11 @@ from torch import nn
 LOGGER = logging.getLogger(__name__)
 
 
-def build_uxlstm_bot_from_nnunet(
-    base_builder,
-    architecture_class_name: str,
-    arch_init_kwargs: dict,
-    arch_init_kwargs_req_import: Union[List[str], Tuple[str, ...]],
-    num_input_channels: int,
-    num_output_channels: int,
-    enable_deep_supervision: bool = True,
-) -> nn.Module:
-    """Constrói a arquitetura planejada pela nnU-Net v2 e injeta o bottleneck UxLSTM."""
+def build_uxlstm_bot_from_nnunet(base_builder, *args, **kwargs) -> nn.Module:
+    """Constrói a arquitetura planejada pela nnU-Net v2 (qualquer versão) e injeta UxLSTM."""
     from src.nnunet_extensions.vision_lstm_bottleneck import UXlstmBotUNetWrapper
 
-    base_net = base_builder(
-        architecture_class_name,
-        arch_init_kwargs,
-        arch_init_kwargs_req_import,
-        num_input_channels,
-        num_output_channels,
-        enable_deep_supervision=enable_deep_supervision,
-    )
+    base_net = base_builder(*args, **kwargs)
     return UXlstmBotUNetWrapper(base_net, expansion=2)
 
 
@@ -88,22 +73,11 @@ class _BaseUxLSTMBotTrainer(nnUNetTrainer):
         self.num_epochs = int(self.target_num_epochs)
 
     @staticmethod
-    def build_network_architecture(
-        architecture_class_name: str,
-        arch_init_kwargs: dict,
-        arch_init_kwargs_req_import: Union[List[str], Tuple[str, ...]],
-        num_input_channels: int,
-        num_output_channels: int,
-        enable_deep_supervision: bool = True,
-    ) -> nn.Module:
+    def build_network_architecture(*args, **kwargs) -> nn.Module:
         return build_uxlstm_bot_from_nnunet(
             nnUNetTrainer.build_network_architecture,
-            architecture_class_name,
-            arch_init_kwargs,
-            arch_init_kwargs_req_import,
-            num_input_channels,
-            num_output_channels,
-            enable_deep_supervision=enable_deep_supervision,
+            *args,
+            **kwargs,
         )
 
 
