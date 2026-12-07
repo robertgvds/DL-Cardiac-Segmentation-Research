@@ -1,0 +1,18 @@
+{
+  "id": "robertgvds/dlcs-xlstm-unet-2d",
+  "title": "DLCS Exp 08A - xLSTM-UNet 2D (CardioMix Backbone)",
+  "code_file": "run_job.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "robertgvds/cmr-multi-lge-sax",
+    "robertgvds/hu-ufjf-lge-sax"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
