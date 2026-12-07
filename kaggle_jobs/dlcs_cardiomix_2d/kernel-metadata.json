@@ -1,6 +1,6 @@
 {
   "id": "robertgvds/dlcs-cardiomix-2d",
-  "title": "DLCS Exp 08B - CardioMix 2D Completo (UxLSTM + Hybrid Loss + MRI Aug)",
+  "title": "dlcs-cardiomix-2d",
   "code_file": "run_job.py",
   "language": "python",
   "kernel_type": "script",

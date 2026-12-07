@@ -1,6 +1,6 @@
 {
   "id": "robertgvds/dlcs-xlstm-unet-2d",
-  "title": "DLCS Exp 08A - xLSTM-UNet 2D (CardioMix Backbone)",
+  "title": "dlcs-xlstm-unet-2d",
   "code_file": "run_job.py",
   "language": "python",
   "kernel_type": "script",

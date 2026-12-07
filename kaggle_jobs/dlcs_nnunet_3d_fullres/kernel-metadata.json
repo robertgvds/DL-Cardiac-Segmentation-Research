@@ -1,6 +1,6 @@
 {
   "id": "robertgvds/dlcs-nnunet-3d-fullres",
-  "title": "DLCS Exp 08C - nnU-Net v2 3D Fullres (CMR-MULTI + HU-UFJF Zero-Shot)",
+  "title": "dlcs-nnunet-3d-fullres",
   "code_file": "run_job.py",
   "language": "python",
   "kernel_type": "script",
