@@ -55,6 +55,7 @@ from pathlib import Path
 from typing import List, Tuple, Union
 
 import numpy as np
+import torch
 from torch import nn
 
 from nnunetv2.training.loss.compound_losses import DC_and_BCE_loss, DC_and_CE_loss
@@ -71,12 +72,19 @@ from src.nnunet_extensions.trainer_installer import build_uxlstm_bot_from_nnunet
 
 
 class _BaseUxLSTMBotTrainer(nnUNetTrainer):
-    """Base com bottleneck bidirecional UxLSTM e assinatura universal de `__init__`."""
+    """Base com bottleneck bidirecional UxLSTM e assinatura exata exigida pela nnU-Net v2."""
 
     target_num_epochs: int = 250
 
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
+    def __init__(
+        self,
+        plans: dict,
+        configuration: str,
+        fold: int,
+        dataset_json: dict,
+        device: torch.device = torch.device("cuda"),
+    ):
+        super().__init__(plans, configuration, fold, dataset_json, device=device)
         self.num_epochs = int(self.target_num_epochs)
 
     @staticmethod
@@ -102,8 +110,15 @@ class _BaseUxLSTMBotTrainer(nnUNetTrainer):
 class _BaseCardioMixBotTrainer(_BaseUxLSTMBotTrainer):
     """Base CardioMix completa: UxLSTM + Hybrid Loss (TopK + Boundary) + MRI Physics Aug."""
 
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
+    def __init__(
+        self,
+        plans: dict,
+        configuration: str,
+        fold: int,
+        dataset_json: dict,
+        device: torch.device = torch.device("cuda"),
+    ):
+        super().__init__(plans, configuration, fold, dataset_json, device=device)
         self.mri_physics_augmentor = CardioMixMRIAugmentor()
 
     def _build_loss(self):
