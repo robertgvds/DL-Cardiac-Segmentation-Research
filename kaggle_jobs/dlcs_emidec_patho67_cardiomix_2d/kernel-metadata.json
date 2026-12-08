@@ -1,0 +1,19 @@
+{
+  "id": "robertgvds/dlcs-emidec-patho67-cardiomix-2d",
+  "title": "dlcs-emidec-patho67-cardiomix-2d",
+  "code_file": "run_job.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "robertgvds/emidec-lge-sax",
+    "robertgvds/cmr-multi-lge-sax",
+    "robertgvds/hu-ufjf-lge-sax"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

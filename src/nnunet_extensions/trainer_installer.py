@@ -1,12 +1,16 @@
-"""Trainers customizados da nnU-Net v2 para replicação do CardioMix (MICCAI 2026).
+"""Trainers customizados da nnU-Net v2 para CardioMix (Exp 08) e Loss Ponderada de Fibrose (Exp 09).
 
 Registra dinamicamente cada trainer em seu próprio arquivo `.py` dentro de
 `nnunetv2/training/nnUNetTrainer/variants/cardiomix/` (com nome de módulo idêntico
 ao nome da classe), garantindo descoberta nativa em qualquer versão da `nnU-Net v2`:
   - `nnUNetTrainerUxLSTMBot_250epochs`: Exp 08A (xLSTM-UNet puro, Dice + CE, 250 ep).
-  - `nnUNetTrainerCardioMixBot_250epochs`: Exp 08B (CardioMix completo: UxLSTM +
-    Perda Híbrida `Dice + CE + 0.5 TopK + 0.3 Boundary` + Augmentation Físico de RM).
-  - `nnUNetTrainerUxLSTMBot_5epochs` / `nnUNetTrainerCardioMixBot_5epochs`: smoke tests.
+  - `nnUNetTrainerCardioMixBot_250epochs`: Exp 08B / Exp 10 (CardioMix completo:
+    UxLSTM + Perda Híbrida `Dice + CE + 0.5 TopK + 0.3 Boundary` + MRI Physics Aug).
+  - `nnUNetTrainerCardioMixScarWeighted_250epochs`: Exp 09 (CardioMix 2D com perda
+    ponderada para fibrose: Weighted CE + Dice + 0.5 FocalTversky pró-recall +
+    0.5 TopK ponderada + 0.3 Boundary ponderada + 50% foreground oversampling +
+    mirroring desativado para preservar quiralidade VE/VD).
+  - Variantes `*_5epochs`: smoke tests rápidos.
 """
 
 from __future__ import annotations
@@ -184,13 +188,134 @@ class _BaseCardioMixBotTrainer(_BaseUxLSTMBotTrainer):
         augmented_batch = dict(batch)
         augmented_batch["data"] = self.mri_physics_augmentor(data_dev)
         return super().train_step(augmented_batch)
+
+
+class _BaseCardioMixScarWeightedTrainer(_BaseCardioMixBotTrainer):
+    """Exp 09: CardioMix com ponderação explícita de fibrose, FocalTversky e sem mirroring.
+
+    Combina o backbone `UxLSTM` e o *augmentation* físico de RM do Exp 08B com:
+      - `Weighted CE` (peso 3.0x em Fibrose/MI e 3.5x em MVO quando presente);
+      - `FocalTverskyLoss` assimétrica (`alpha=0.25, beta=0.75, gamma=1.33`, pró-recall);
+      - `TopK-CE` e `BoundaryLoss` com ponderação extra sobre fibrose na escala máxima;
+      - `oversample_foreground_percent = 0.50` (maior exposição a fatias com lesão);
+      - `mirror_axes = ()` no treino e inferência (preserva quiralidade cardíaca VE/VD).
+    """
+
+    def __init__(
+        self,
+        plans: dict,
+        configuration: str,
+        fold: int,
+        dataset_json: dict,
+        device: torch.device = torch.device("cuda"),
+    ):
+        super().__init__(plans, configuration, fold, dataset_json, device=device)
+        self.oversample_foreground_percent = 0.50
+
+    def _resolve_scar_class_weights(self) -> Tuple[List[float], List[float]]:
+        """Define pesos `(ce_weights, fg_weights)` conforme o esquema de rótulos do dataset."""
+        labels_dict = self.dataset_json.get("labels", {{}})
+        num_classes = len(labels_dict) if labels_dict else int(self.label_manager.num_segmentation_heads)
+        label_keys_lower = {{str(k).lower(): int(v) for k, v in labels_dict.items() if isinstance(v, int)}}
+
+        ce_weights = [1.0] * num_classes
+        for name, idx in label_keys_lower.items():
+            if not (0 <= idx < num_classes):
+                continue
+            if "myo" in name:
+                ce_weights[idx] = 1.2
+            elif "scar" in name or "infarct" in name or name == "mi":
+                ce_weights[idx] = 3.0
+            elif "mvo" in name:
+                ce_weights[idx] = 3.5
+
+        fg_weights = [1.0] * max(1, num_classes - 1)
+        for name, idx in label_keys_lower.items():
+            fg_idx = idx - 1
+            if not (0 <= fg_idx < len(fg_weights)):
+                continue
+            if "myo" in name:
+                fg_weights[fg_idx] = 1.2
+            elif "scar" in name or "infarct" in name or name == "mi" or "mvo" in name:
+                fg_weights[fg_idx] = 2.5
+
+        return ce_weights, fg_weights
+
+    def configure_rotation_dummyDA_mirroring_and_inital_patch_size(self):
+        """Desativa espelhamento no treino e inferência para respeitar anatomia VE/VD."""
+        rotation_for_DA, do_dummy_2d_data_aug, initial_patch_size, _ = (
+            super().configure_rotation_dummyDA_mirroring_and_inital_patch_size()
+        )
+        mirror_axes = ()
+        self.inference_allowed_mirroring_axes = mirror_axes
+        return rotation_for_DA, do_dummy_2d_data_aug, initial_patch_size, mirror_axes
+
+    def _build_loss(self):
+        ce_weights, fg_weights = self._resolve_scar_class_weights()
+        ce_weight_tensor = torch.tensor(ce_weights, dtype=torch.float32, device=self.device)
+
+        if self.label_manager.has_regions:
+            base_loss = DC_and_BCE_loss(
+                {{}},
+                {{
+                    "batch_dice": self.configuration_manager.batch_dice,
+                    "do_bg": True,
+                    "smooth": 1e-5,
+                    "ddp": self.is_ddp,
+                }},
+                use_ignore_label=self.label_manager.ignore_label is not None,
+                dice_class=MemoryEfficientSoftDiceLoss,
+            )
+        else:
+            base_loss = DC_and_CE_loss(
+                {{
+                    "batch_dice": self.configuration_manager.batch_dice,
+                    "smooth": 1e-5,
+                    "do_bg": False,
+                    "ddp": self.is_ddp,
+                }},
+                {{"weight": ce_weight_tensor}},
+                weight_ce=1,
+                weight_dice=1,
+                ignore_label=self.label_manager.ignore_label,
+                dice_class=MemoryEfficientSoftDiceLoss,
+            )
+
+        weights = None
+        if self.enable_deep_supervision:
+            deep_supervision_scales = self._get_deep_supervision_scales()
+            w = np.array([1.0 / (2.0 ** i) for i in range(len(deep_supervision_scales))])
+            if self.is_ddp and not self._do_i_compile():
+                w[-1] = 1e-6
+            else:
+                w[-1] = 0.0
+            w = w / w.sum()
+            weights = w.tolist()
+
+        return CardioMixDeepSupervisionLoss(
+            base_loss=base_loss,
+            weights=weights,
+            lambda_topk=0.5,
+            lambda_boundary=0.3,
+            lambda_focal_tversky=0.5,
+            topk_percent=10.0,
+            tversky_alpha=0.25,
+            tversky_beta=0.75,
+            tversky_gamma=1.33,
+            batch_dice=self.configuration_manager.batch_dice,
+            class_weights=ce_weights,
+            fg_class_weights=fg_weights,
+            ignore_label=self.label_manager.ignore_label,
+        )
 '''
 
     TRAINER_SPECS: Dict[str, Tuple[str, int]] = {
         "nnUNetTrainerUxLSTMBot_250epochs": ("_BaseUxLSTMBotTrainer", 250),
         "nnUNetTrainerCardioMixBot_250epochs": ("_BaseCardioMixBotTrainer", 250),
+        "nnUNetTrainerCardioMixScarWeighted_250epochs": ("_BaseCardioMixScarWeightedTrainer", 250),
         "nnUNetTrainerUxLSTMBot_5epochs": ("_BaseUxLSTMBotTrainer", 5),
         "nnUNetTrainerCardioMixBot_5epochs": ("_BaseCardioMixBotTrainer", 5),
+        "nnUNetTrainerCardioMixScarWeighted_5epochs": ("_BaseCardioMixScarWeightedTrainer", 5),
     }
 
     @classmethod

@@ -126,11 +126,17 @@ class KaggleCardioMixExperimentRunner:
         logits = torch.randn(2, 5, 32, 32, device=device, requires_grad=True)
         tgt = torch.randint(0, 5, (2, 1, 32, 32), device=device)
         base_ce = lambda l, t: nn.functional.cross_entropy(l, t[:, 0].long())
-        loss_fn = CardioMixDeepSupervisionLoss(base_loss=base_ce, weights=[0.7, 0.3])
+        loss_fn = CardioMixDeepSupervisionLoss(
+            base_loss=base_ce,
+            weights=[0.7, 0.3],
+            lambda_focal_tversky=0.5,
+            class_weights=[1.0, 1.0, 1.2, 3.0, 1.0],
+            fg_class_weights=[1.0, 1.2, 2.5, 1.0],
+        )
         loss_val = loss_fn([logits, logits[:, :, ::2, ::2]], [tgt, tgt[:, :, ::2, ::2]])
         loss_val.backward()
         assert torch.isfinite(loss_val).item()
-        LOGGER.info("Smoke test PyTorch (UxLSTM + HybridLoss + MRIAugmentor) aprovado em %s!", device)
+        LOGGER.info("Smoke test PyTorch (UxLSTM + Hybrid/FocalTversky Loss + MRIAugmentor) aprovado em %s!", device)
 
     def _package_cohort_niftis(
         self,
