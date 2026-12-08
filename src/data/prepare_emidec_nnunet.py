@@ -172,17 +172,40 @@ class EmidecNnUNetConverter:
         return mask
 
     @staticmethod
-    def _save_clean_image(src_path: Path, dst_path: Path) -> nib.Nifti1Image:
-        """Exporta volume `float32` preservando `affine` e `pixdim` nativos."""
+    def _harmonize_affine_with_zooms(nii: nib.Nifti1Image) -> Tuple[np.ndarray, Tuple[float, float, float]]:
+        """Alinha normas das colunas da matriz `affine` aos `zooms` reais do cabeçalho EMIDEC.
+
+        Vários volumes brutos do EMIDEC armazenam `affine = I_4` (norma `1.0 mm`) enquanto
+        o espaçamento real (`~1.4 x 1.4 x 10.0 mm`) reside apenas em `header.get_zooms()`.
+        Ao reescalar as colunas direcionais de `affine` para os `zooms` reais, `qform`,
+        `sform` e `pixdim` ficam 100% consistentes entre imagem e máscara no `SimpleITKIO`.
+        """
+        zooms = tuple(float(z) for z in nii.header.get_zooms()[:3])
+        clean_affine = np.array(nii.affine, dtype=np.float64, copy=True)
+        for axis in range(3):
+            col = clean_affine[:3, axis]
+            norm = float(np.linalg.norm(col))
+            target_zoom = zooms[axis] if zooms[axis] > 1e-6 else 1.0
+            if norm > 1e-8:
+                clean_affine[:3, axis] = col * (target_zoom / norm)
+            else:
+                clean_affine[:3, axis] = 0.0
+                clean_affine[axis, axis] = target_zoom
+        return clean_affine, zooms
+
+    @classmethod
+    def _save_clean_image(cls, src_path: Path, dst_path: Path) -> nib.Nifti1Image:
+        """Exporta volume `float32` com `affine`, `qform`, `sform` e `zooms` consistentes."""
         arr, nii = NiftiVolumeIO.load_volume(src_path, is_mask=False)
-        out_nii = nib.Nifti1Image(arr.astype(np.float32), nii.affine.copy())
+        clean_affine, zooms = cls._harmonize_affine_with_zooms(nii)
+        out_nii = nib.Nifti1Image(arr.astype(np.float32), clean_affine)
         out_nii.set_data_dtype(np.float32)
-        out_nii.set_qform(nii.affine, code=1)
-        out_nii.set_sform(nii.affine, code=1)
-        out_nii.header.set_zooms(tuple(float(z) for z in nii.header.get_zooms()[:3]))
+        out_nii.set_qform(clean_affine, code=1)
+        out_nii.set_sform(clean_affine, code=1)
+        out_nii.header.set_zooms(zooms)
         dst_path.parent.mkdir(parents=True, exist_ok=True)
         nib.save(out_nii, str(dst_path))
-        return nii
+        return out_nii
 
     def _discover_pathology_flags(
         self,
