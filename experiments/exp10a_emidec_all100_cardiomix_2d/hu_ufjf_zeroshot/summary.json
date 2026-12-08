@@ -1,0 +1,200 @@
+{
+  "cohort": "HU-UFJF Zero-Shot (CardioMix 2D EMIDEC-100 (Exp 10A))",
+  "task_mode": "full_5c",
+  "num_patients": 10,
+  "num_with_scar": 10,
+  "num_healthy": 0,
+  "cmr_multi_miccai2026": {
+    "cmr_multi_dsc_board": 0.3616,
+    "cmr_multi_scar_mass_vpcc": 0.1305,
+    "cmr_multi_scar_mass_rae": 2.8386,
+    "cmr_multi_task2_score": 0.3118
+  },
+  "metrics": {
+    "dice_lv": {
+      "n": 10,
+      "mean": 0.789,
+      "std": 0.0888,
+      "median": 0.8042,
+      "min": 0.5713,
+      "max": 0.8828
+    },
+    "dice_myo_total": {
+      "n": 10,
+      "mean": 0.6017,
+      "std": 0.0571,
+      "median": 0.6143,
+      "min": 0.4898,
+      "max": 0.6869
+    },
+    "dice_myo_healthy": {
+      "n": 10,
+      "mean": 0.6009,
+      "std": 0.0662,
+      "median": 0.6219,
+      "min": 0.4309,
+      "max": 0.6718
+    },
+    "dice_scar": {
+      "n": 10,
+      "mean": 0.0567,
+      "std": 0.0721,
+      "median": 0.0094,
+      "min": 0.0,
+      "max": 0.1707
+    },
+    "dice_rv": {
+      "n": 10,
+      "mean": 0.0,
+      "std": 0.0,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "board_dice_scar": {
+      "n": 10,
+      "mean": 0.0567,
+      "std": 0.0721,
+      "median": 0.0094,
+      "min": 0.0,
+      "max": 0.1707
+    },
+    "board_dice_mean": {
+      "n": 10,
+      "mean": 0.3616,
+      "std": 0.0274,
+      "median": 0.3529,
+      "min": 0.338,
+      "max": 0.4157
+    },
+    "hd95_lv_mm": {
+      "n": 10,
+      "mean": 21.192,
+      "std": 9.8261,
+      "median": 22.48,
+      "min": 8.64,
+      "max": 34.56
+    },
+    "hd95_myo_total_mm": {
+      "n": 10,
+      "mean": 19.2651,
+      "std": 7.8003,
+      "median": 19.1927,
+      "min": 8.64,
+      "max": 29.1614
+    },
+    "hd95_scar_mm": {
+      "n": 10,
+      "mean": 44.0829,
+      "std": 12.7768,
+      "median": 44.6849,
+      "min": 21.92,
+      "max": 63.7313
+    },
+    "hd95_rv_mm": {
+      "n": 0,
+      "mean": null,
+      "std": null,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "hd_lv_mm": {
+      "n": 10,
+      "mean": 25.2211,
+      "std": 10.9051,
+      "median": 29.3075,
+      "min": 10.8497,
+      "max": 36.2977
+    },
+    "hd_myo_total_mm": {
+      "n": 10,
+      "mean": 28.7559,
+      "std": 10.2682,
+      "median": 29.7649,
+      "min": 12.8438,
+      "max": 40.4681
+    },
+    "hd_scar_mm": {
+      "n": 10,
+      "mean": 52.7806,
+      "std": 10.6635,
+      "median": 50.7946,
+      "min": 36.3235,
+      "max": 73.369
+    },
+    "hd_rv_mm": {
+      "n": 0,
+      "mean": null,
+      "std": null,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "asd_lv_mm": {
+      "n": 10,
+      "mean": 5.6513,
+      "std": 2.2328,
+      "median": 5.8075,
+      "min": 2.464,
+      "max": 9.0326
+    },
+    "asd_myo_total_mm": {
+      "n": 10,
+      "mean": 4.0612,
+      "std": 1.5307,
+      "median": 4.2131,
+      "min": 2.1423,
+      "max": 6.3047
+    },
+    "asd_scar_mm": {
+      "n": 10,
+      "mean": 21.6822,
+      "std": 8.886,
+      "median": 21.4615,
+      "min": 9.7618,
+      "max": 40.0143
+    },
+    "asd_rv_mm": {
+      "n": 0,
+      "mean": null,
+      "std": null,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "myo_volume_abs_error_ml": {
+      "n": 10,
+      "mean": 46.3943,
+      "std": 38.0516,
+      "median": 52.7872,
+      "min": 0.378,
+      "max": 112.7161
+    },
+    "scar_volume_abs_error_ml": {
+      "n": 10,
+      "mean": 20.6383,
+      "std": 22.6034,
+      "median": 13.932,
+      "min": 3.4575,
+      "max": 82.7702
+    },
+    "scar_volume_rel_error_pct": {
+      "n": 10,
+      "mean": 283.8583,
+      "std": 222.3417,
+      "median": 247.0486,
+      "min": 36.4042,
+      "max": 627.7778
+    },
+    "scar_mass_rae": {
+      "n": 10,
+      "mean": 2.8386,
+      "std": 2.2234,
+      "median": 2.4705,
+      "min": 0.364,
+      "max": 6.2778
+    }
+  },
+  "healthy_false_positives": []
+}

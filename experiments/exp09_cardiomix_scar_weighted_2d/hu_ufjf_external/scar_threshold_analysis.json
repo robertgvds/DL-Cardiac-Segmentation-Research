@@ -1,0 +1,26 @@
+{
+  "t_0.15": {
+    "n_scar_cases": 10,
+    "dice_scar_mean": 0.1018,
+    "dice_scar_median": 0.042,
+    "dice_scar_max": 0.3218
+  },
+  "t_0.25": {
+    "n_scar_cases": 10,
+    "dice_scar_mean": 0.1046,
+    "dice_scar_median": 0.0438,
+    "dice_scar_max": 0.3265
+  },
+  "t_0.35": {
+    "n_scar_cases": 10,
+    "dice_scar_mean": 0.1048,
+    "dice_scar_median": 0.0469,
+    "dice_scar_max": 0.3228
+  },
+  "t_0.50": {
+    "n_scar_cases": 10,
+    "dice_scar_mean": 0.1073,
+    "dice_scar_median": 0.0527,
+    "dice_scar_max": 0.3138
+  }
+}
