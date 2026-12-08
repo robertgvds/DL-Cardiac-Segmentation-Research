@@ -242,12 +242,17 @@ class _BaseCardioMixScarWeightedTrainer(_BaseCardioMixBotTrainer):
         return ce_weights, fg_weights
 
     def configure_rotation_dummyDA_mirroring_and_inital_patch_size(self):
-        """Desativa espelhamento no treino e inferência para respeitar anatomia VE/VD."""
+        """Desativa espelhamento no treino e inferência para respeitar anatomia VE/VD.
+
+        A `nnU-Net v2` exige `mirror_axes = None` (nunca tupla vazia `()`), pois
+        `_internal_maybe_mirror_and_predict` testa `if mirror_axes is not None:`
+        antes de executar `max(mirror_axes)`.
+        """
         rotation_for_DA, do_dummy_2d_data_aug, initial_patch_size, _ = (
             super().configure_rotation_dummyDA_mirroring_and_inital_patch_size()
         )
-        mirror_axes = ()
-        self.inference_allowed_mirroring_axes = mirror_axes
+        mirror_axes = None
+        self.inference_allowed_mirroring_axes = None
         return rotation_for_DA, do_dummy_2d_data_aug, initial_patch_size, mirror_axes
 
     def _build_loss(self):
