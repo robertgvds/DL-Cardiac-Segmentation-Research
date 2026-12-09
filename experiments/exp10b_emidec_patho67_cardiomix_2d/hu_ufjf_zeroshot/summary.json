@@ -1,0 +1,200 @@
+{
+  "cohort": "HU-UFJF Zero-Shot (CardioMix 2D EMIDEC-67Pat (Exp 10B))",
+  "task_mode": "full_5c",
+  "num_patients": 10,
+  "num_with_scar": 10,
+  "num_healthy": 0,
+  "cmr_multi_miccai2026": {
+    "cmr_multi_dsc_board": 0.3643,
+    "cmr_multi_scar_mass_vpcc": 0.2185,
+    "cmr_multi_scar_mass_rae": 3.1312,
+    "cmr_multi_task2_score": 0.3241
+  },
+  "metrics": {
+    "dice_lv": {
+      "n": 10,
+      "mean": 0.7901,
+      "std": 0.0902,
+      "median": 0.8175,
+      "min": 0.554,
+      "max": 0.8645
+    },
+    "dice_myo_total": {
+      "n": 10,
+      "mean": 0.5985,
+      "std": 0.0342,
+      "median": 0.59,
+      "min": 0.5422,
+      "max": 0.6416
+    },
+    "dice_myo_healthy": {
+      "n": 10,
+      "mean": 0.5987,
+      "std": 0.0484,
+      "median": 0.6121,
+      "min": 0.4757,
+      "max": 0.6499
+    },
+    "dice_scar": {
+      "n": 10,
+      "mean": 0.0685,
+      "std": 0.0893,
+      "median": 0.0048,
+      "min": 0.0,
+      "max": 0.2073
+    },
+    "dice_rv": {
+      "n": 10,
+      "mean": 0.0,
+      "std": 0.0,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "board_dice_scar": {
+      "n": 10,
+      "mean": 0.0685,
+      "std": 0.0893,
+      "median": 0.0048,
+      "min": 0.0,
+      "max": 0.2073
+    },
+    "board_dice_mean": {
+      "n": 10,
+      "mean": 0.3643,
+      "std": 0.0253,
+      "median": 0.36,
+      "min": 0.3333,
+      "max": 0.4109
+    },
+    "hd95_lv_mm": {
+      "n": 10,
+      "mean": 21.192,
+      "std": 7.9608,
+      "median": 22.48,
+      "min": 8.64,
+      "max": 34.56
+    },
+    "hd95_myo_total_mm": {
+      "n": 10,
+      "mean": 20.4752,
+      "std": 6.8964,
+      "median": 23.0849,
+      "min": 9.6845,
+      "max": 27.4242
+    },
+    "hd95_scar_mm": {
+      "n": 10,
+      "mean": 46.4241,
+      "std": 14.2304,
+      "median": 49.2666,
+      "min": 18.2729,
+      "max": 65.8299
+    },
+    "hd95_rv_mm": {
+      "n": 0,
+      "mean": null,
+      "std": null,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "hd_lv_mm": {
+      "n": 10,
+      "mean": 26.2852,
+      "std": 12.4104,
+      "median": 26.1589,
+      "min": 9.0193,
+      "max": 47.9187
+    },
+    "hd_myo_total_mm": {
+      "n": 10,
+      "mean": 32.7612,
+      "std": 9.109,
+      "median": 35.5778,
+      "min": 19.1453,
+      "max": 46.3865
+    },
+    "hd_scar_mm": {
+      "n": 10,
+      "mean": 55.6946,
+      "std": 12.2207,
+      "median": 58.2588,
+      "min": 36.3235,
+      "max": 74.4542
+    },
+    "hd_rv_mm": {
+      "n": 0,
+      "mean": null,
+      "std": null,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "asd_lv_mm": {
+      "n": 10,
+      "mean": 5.69,
+      "std": 2.1109,
+      "median": 5.3859,
+      "min": 2.9603,
+      "max": 9.6819
+    },
+    "asd_myo_total_mm": {
+      "n": 10,
+      "mean": 4.0854,
+      "std": 1.2038,
+      "median": 4.0377,
+      "min": 2.3156,
+      "max": 5.9428
+    },
+    "asd_scar_mm": {
+      "n": 10,
+      "mean": 22.3906,
+      "std": 9.7523,
+      "median": 21.5449,
+      "min": 8.7258,
+      "max": 38.0556
+    },
+    "asd_rv_mm": {
+      "n": 0,
+      "mean": null,
+      "std": null,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "myo_volume_abs_error_ml": {
+      "n": 10,
+      "mean": 44.4037,
+      "std": 33.8354,
+      "median": 44.026,
+      "min": 2.8533,
+      "max": 109.3649
+    },
+    "scar_volume_abs_error_ml": {
+      "n": 10,
+      "mean": 18.6427,
+      "std": 18.4331,
+      "median": 12.8973,
+      "min": 7.5002,
+      "max": 68.7023
+    },
+    "scar_volume_rel_error_pct": {
+      "n": 10,
+      "mean": 313.1153,
+      "std": 235.0956,
+      "median": 391.4857,
+      "min": 20.8024,
+      "max": 661.1111
+    },
+    "scar_mass_rae": {
+      "n": 10,
+      "mean": 3.1312,
+      "std": 2.351,
+      "median": 3.9149,
+      "min": 0.208,
+      "max": 6.6111
+    }
+  },
+  "healthy_false_positives": []
+}

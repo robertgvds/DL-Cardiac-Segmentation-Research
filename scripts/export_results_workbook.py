@@ -237,6 +237,18 @@ class ResultsWorkbookBuilder:
                 summary_relpath="exp10a_emidec_all100_cardiomix_2d/cmr_multi_zeroshot/summary.json",
                 per_patient_relpath="exp10a_emidec_all100_cardiomix_2d/cmr_multi_zeroshot/metrics_per_patient.csv",
             ),
+            ExperimentRegistryEntry(
+                exp_id="Exp 10B (ZS CMR)",
+                name="CardioMix 2D EMIDEC-67Pat (Zero-Shot CMR)",
+                architecture="CardioMix 2D treinado em EMIDEC (67 pat., sem VD)",
+                protocol="Zero-Shot Cross-Dataset (MI|MVO -> Scar)",
+                cohort="CMR-MULTI Test (N=7)",
+                gpu_time="~3.1h L4",
+                status="Concluído",
+                branch="exp/scar-loss-and-emidec",
+                summary_relpath="exp10b_emidec_patho67_cardiomix_2d/cmr_multi_zeroshot/summary.json",
+                per_patient_relpath="exp10b_emidec_patho67_cardiomix_2d/cmr_multi_zeroshot/metrics_per_patient.csv",
+            ),
             # --- HU-UFJF Coorte Clínica Privada (N=10 rotulados) ---
             ExperimentRegistryEntry(
                 exp_id="Exp 05A",
@@ -357,6 +369,18 @@ class ResultsWorkbookBuilder:
                 branch="exp/scar-loss-and-emidec",
                 summary_relpath="exp10a_emidec_all100_cardiomix_2d/hu_ufjf_zeroshot/summary.json",
                 per_patient_relpath="exp10a_emidec_all100_cardiomix_2d/hu_ufjf_zeroshot/metrics_per_patient.csv",
+            ),
+            ExperimentRegistryEntry(
+                exp_id="Exp 10B",
+                name="CardioMix 2D EMIDEC-67Pat (Zero-Shot HU)",
+                architecture="CardioMix 2D treinado em EMIDEC (67 pat., sem VD)",
+                protocol="Zero-Shot Externo (MI|MVO -> Scar)",
+                cohort="HU-UFJF (N=10)",
+                gpu_time="~3.1h L4",
+                status="Concluído",
+                branch="exp/scar-loss-and-emidec",
+                summary_relpath="exp10b_emidec_patho67_cardiomix_2d/hu_ufjf_zeroshot/summary.json",
+                per_patient_relpath="exp10b_emidec_patho67_cardiomix_2d/hu_ufjf_zeroshot/metrics_per_patient.csv",
             ),
         ]
 

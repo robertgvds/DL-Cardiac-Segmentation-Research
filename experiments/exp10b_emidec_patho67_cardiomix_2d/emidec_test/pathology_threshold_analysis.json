@@ -1,0 +1,38 @@
+{
+  "t_0.15": {
+    "n_mi_cases": 13,
+    "dice_mi_mean": 0.5489,
+    "dice_mi_median": 0.5796,
+    "n_pathology_cases": 13,
+    "dice_pathology_mean": 0.5602,
+    "dice_pathology_median": 0.6044,
+    "healthy_fp_mean_ml": 1.5215
+  },
+  "t_0.25": {
+    "n_mi_cases": 13,
+    "dice_mi_mean": 0.5457,
+    "dice_mi_median": 0.5812,
+    "n_pathology_cases": 13,
+    "dice_pathology_mean": 0.557,
+    "dice_pathology_median": 0.6025,
+    "healthy_fp_mean_ml": 1.3319
+  },
+  "t_0.35": {
+    "n_mi_cases": 13,
+    "dice_mi_mean": 0.5431,
+    "dice_mi_median": 0.5862,
+    "n_pathology_cases": 13,
+    "dice_pathology_mean": 0.5545,
+    "dice_pathology_median": 0.5981,
+    "healthy_fp_mean_ml": 1.1897
+  },
+  "t_0.50": {
+    "n_mi_cases": 13,
+    "dice_mi_mean": 0.5399,
+    "dice_mi_median": 0.5816,
+    "n_pathology_cases": 13,
+    "dice_pathology_mean": 0.5511,
+    "dice_pathology_median": 0.5909,
+    "healthy_fp_mean_ml": 1.0287
+  }
+}
