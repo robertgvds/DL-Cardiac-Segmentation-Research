@@ -249,6 +249,18 @@ class ResultsWorkbookBuilder:
                 summary_relpath="exp10b_emidec_patho67_cardiomix_2d/cmr_multi_zeroshot/summary.json",
                 per_patient_relpath="exp10b_emidec_patho67_cardiomix_2d/cmr_multi_zeroshot/metrics_per_patient.csv",
             ),
+            ExperimentRegistryEntry(
+                exp_id="Exp 10C (ZS CMR)",
+                name="CardioMix 3D SW EMIDEC-100 (Zero-Shot CMR)",
+                architecture="CardioMix 3D Fullres Scar-Weighted EMIDEC (100 vols, sem VD)",
+                protocol="Zero-Shot Cross-Dataset (MI|MVO -> Scar)",
+                cohort="CMR-MULTI Test (N=7)",
+                gpu_time="~4.4h L4",
+                status="Concluído",
+                branch="exp/scar-loss-and-emidec",
+                summary_relpath="exp10c_emidec_all100_cardiomix_3d/cmr_multi_zeroshot/summary.json",
+                per_patient_relpath="exp10c_emidec_all100_cardiomix_3d/cmr_multi_zeroshot/metrics_per_patient.csv",
+            ),
             # --- HU-UFJF Coorte Clínica Privada (N=10 rotulados) ---
             ExperimentRegistryEntry(
                 exp_id="Exp 05A",
@@ -381,6 +393,55 @@ class ResultsWorkbookBuilder:
                 branch="exp/scar-loss-and-emidec",
                 summary_relpath="exp10b_emidec_patho67_cardiomix_2d/hu_ufjf_zeroshot/summary.json",
                 per_patient_relpath="exp10b_emidec_patho67_cardiomix_2d/hu_ufjf_zeroshot/metrics_per_patient.csv",
+            ),
+            ExperimentRegistryEntry(
+                exp_id="Exp 10C",
+                name="CardioMix 3D SW EMIDEC-100 (Zero-Shot HU)",
+                architecture="CardioMix 3D Fullres Scar-Weighted EMIDEC (100 vols, sem VD)",
+                protocol="Zero-Shot Externo (MI|MVO -> Scar)",
+                cohort="HU-UFJF (N=10)",
+                gpu_time="~4.4h L4",
+                status="Concluído",
+                branch="exp/scar-loss-and-emidec",
+                summary_relpath="exp10c_emidec_all100_cardiomix_3d/hu_ufjf_zeroshot/summary.json",
+                per_patient_relpath="exp10c_emidec_all100_cardiomix_3d/hu_ufjf_zeroshot/metrics_per_patient.csv",
+            ),
+            # --- EMIDEC Benchmark Nativo (Teste Inédito Fixo N=20: 13 Pat + 7 Norm) ---
+            ExperimentRegistryEntry(
+                exp_id="Exp 10A",
+                name="CardioMix 2D — EMIDEC-100",
+                architecture="nnU-Net v2 2D UxLSTM + TopK/Boundary + MRI Aug (250 ep)",
+                protocol="Dataset502 Fold 0 (63 tr / 17 val, SEED=42)",
+                cohort="EMIDEC Test (N=20)",
+                gpu_time="~6.8h T4",
+                status="Concluído",
+                branch="exp/scar-loss-and-emidec",
+                summary_relpath="exp10a_emidec_all100_cardiomix_2d/emidec_test/summary.json",
+                per_patient_relpath="exp10a_emidec_all100_cardiomix_2d/emidec_test/metrics_per_patient.csv",
+            ),
+            ExperimentRegistryEntry(
+                exp_id="Exp 10B",
+                name="CardioMix 2D — EMIDEC-67Pat",
+                architecture="nnU-Net v2 2D UxLSTM + TopK/Boundary + MRI Aug (250 ep)",
+                protocol="Dataset502 Fold 0 (43 tr / 11 val, sem normais)",
+                cohort="EMIDEC Test (N=20)",
+                gpu_time="~3.1h L4",
+                status="Concluído",
+                branch="exp/scar-loss-and-emidec",
+                summary_relpath="exp10b_emidec_patho67_cardiomix_2d/emidec_test/summary.json",
+                per_patient_relpath="exp10b_emidec_patho67_cardiomix_2d/emidec_test/metrics_per_patient.csv",
+            ),
+            ExperimentRegistryEntry(
+                exp_id="Exp 10C",
+                name="CardioMix 3D Fullres Scar-Weighted — EMIDEC-100",
+                architecture="nnU-Net v2 3d_fullres UxLSTM + Weighted CE 3x/3.5x + FocalTversky + sem mirroring",
+                protocol="Dataset502 Fold 0 (63 tr / 17 val, patch 7x256x256)",
+                cohort="EMIDEC Test (N=20)",
+                gpu_time="~4.4h L4",
+                status="Concluído",
+                branch="exp/scar-loss-and-emidec",
+                summary_relpath="exp10c_emidec_all100_cardiomix_3d/emidec_test/summary.json",
+                per_patient_relpath="exp10c_emidec_all100_cardiomix_3d/emidec_test/metrics_per_patient.csv",
             ),
         ]
 
@@ -560,14 +621,72 @@ class ResultsWorkbookBuilder:
             )
             ws.column_dimensions[col_letter].width = min(max(max_len + 3, 12), 42)
 
+    def _extract_emidec_row(self, entry: ExperimentRegistryEntry) -> Dict[str, Any]:
+        """Extrai linha padronizada do benchmark nativo EMIDEC (`N=20`)."""
+        row: Dict[str, Any] = {
+            "Experimento": entry.exp_id,
+            "Modelo / Nome": entry.name,
+            "Arquitetura / Configuração": entry.architecture,
+            "Protocolo": entry.protocol,
+            "Status": entry.status,
+            "Tempo GPU": entry.gpu_time,
+            "Dice VE": None,
+            "Dice Mio Total": None,
+            "Dice Mio Saudável": None,
+            "Dice MI (N=13)": None,
+            "Dice MVO (N=7)": None,
+            "Dice MI+MVO (N=13)": None,
+            "Board Patologia (N=20)": None,
+            "HD95 Mio (mm)": None,
+            "ASD Mio (mm)": None,
+            "AVDR Patol. (%)": None,
+            "vPCC Patol.": None,
+            "RAE Patol.": None,
+            "FP Normais (%)": None,
+            "FP Normais Média (mL)": None,
+            "Branch": entry.branch,
+        }
+        if not entry.summary_relpath:
+            return row
+        summary_path = self.experiments_dir / entry.summary_relpath
+        if not summary_path.is_file():
+            return row
+        data = json.loads(summary_path.read_text(encoding="utf-8"))
+        metrics = data.get("metrics", {})
+        agg = data.get("emidec_aggregates", {})
+
+        def _mean(key: str) -> Optional[float]:
+            val = metrics.get(key)
+            if isinstance(val, dict) and val.get("mean") is not None:
+                return round(float(val["mean"]), 4)
+            return None
+
+        row["Dice VE"] = _mean("dice_lv")
+        row["Dice Mio Total"] = _mean("dice_myo_total")
+        row["Dice Mio Saudável"] = _mean("dice_myo_healthy")
+        row["Dice MI (N=13)"] = _mean("dice_mi")
+        row["Dice MVO (N=7)"] = _mean("dice_mvo")
+        row["Dice MI+MVO (N=13)"] = _mean("dice_pathology_combined")
+        row["Board Patologia (N=20)"] = _mean("board_dice_pathology")
+        row["HD95 Mio (mm)"] = _mean("hd95_myo_total_mm")
+        row["ASD Mio (mm)"] = _mean("asd_myo_total_mm")
+        row["AVDR Patol. (%)"] = _mean("avdr_pathology_pct")
+        row["vPCC Patol."] = round(float(agg["pathology_mass_vpcc"]), 4) if agg.get("pathology_mass_vpcc") is not None else None
+        row["RAE Patol."] = _mean("pathology_mass_rae")
+        row["FP Normais (%)"] = round(float(agg["healthy_fp_rate_pct"]), 2) if agg.get("healthy_fp_rate_pct") is not None else None
+        row["FP Normais Média (mL)"] = round(float(agg["healthy_fp_mean_ml"]), 4) if agg.get("healthy_fp_mean_ml") is not None else None
+        return row
+
     def build_workbook(self, output_path: Path) -> Path:
         """Gera a pasta de trabalho completa em `output_path`."""
         registry = self.build_registry()
         cmr_rows = [self._extract_summary_row(e) for e in registry if e.cohort == "CMR-MULTI Test (N=7)"]
         hu_rows = [self._extract_summary_row(e) for e in registry if e.cohort == "HU-UFJF (N=10)"]
+        emidec_rows = [self._extract_emidec_row(e) for e in registry if e.cohort == "EMIDEC Test (N=20)"]
 
         df_cmr = pd.DataFrame(cmr_rows)
         df_hu = pd.DataFrame(hu_rows)
+        df_emidec = pd.DataFrame(emidec_rows)
         df_cmr_pat = self._collect_per_patient("CMR-MULTI Test (N=7)", registry)
         df_hu_pat = self._collect_per_patient("HU-UFJF (N=10)", registry)
 
@@ -634,6 +753,30 @@ class ResultsWorkbookBuilder:
                 highlight_min_cols=("hd95_myo_total_mm", "asd_myo_total_mm", "scar_volume_abs_error_ml"),
             )
         self._write_styled_sheet(wb, "05_Ref_CardioMix_MICCAI26", df_ref)
+        if not df_emidec.empty:
+            self._write_styled_sheet(
+                wb,
+                "06_EMIDEC_Benchmark",
+                df_emidec,
+                highlight_max_cols=(
+                    "Dice VE",
+                    "Dice Mio Total",
+                    "Dice Mio Saudável",
+                    "Dice MI (N=13)",
+                    "Dice MVO (N=7)",
+                    "Dice MI+MVO (N=13)",
+                    "Board Patologia (N=20)",
+                    "vPCC Patol.",
+                ),
+                highlight_min_cols=(
+                    "HD95 Mio (mm)",
+                    "ASD Mio (mm)",
+                    "AVDR Patol. (%)",
+                    "RAE Patol.",
+                    "FP Normais (%)",
+                    "FP Normais Média (mL)",
+                ),
+            )
 
         output_path.parent.mkdir(parents=True, exist_ok=True)
         wb.save(str(output_path))

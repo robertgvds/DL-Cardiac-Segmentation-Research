@@ -1,0 +1,200 @@
+{
+  "cohort": "HU-UFJF Zero-Shot (CardioMix 3D Scar-Weighted EMIDEC-100 (Exp 10C))",
+  "task_mode": "full_5c",
+  "num_patients": 10,
+  "num_with_scar": 10,
+  "num_healthy": 0,
+  "cmr_multi_miccai2026": {
+    "cmr_multi_dsc_board": 0.3798,
+    "cmr_multi_scar_mass_vpcc": 0.2288,
+    "cmr_multi_scar_mass_rae": 1.7018,
+    "cmr_multi_task2_score": 0.3557
+  },
+  "metrics": {
+    "dice_lv": {
+      "n": 10,
+      "mean": 0.819,
+      "std": 0.071,
+      "median": 0.8382,
+      "min": 0.6578,
+      "max": 0.9035
+    },
+    "dice_myo_total": {
+      "n": 10,
+      "mean": 0.6404,
+      "std": 0.0557,
+      "median": 0.652,
+      "min": 0.5457,
+      "max": 0.7099
+    },
+    "dice_myo_healthy": {
+      "n": 10,
+      "mean": 0.6274,
+      "std": 0.0589,
+      "median": 0.6355,
+      "min": 0.5421,
+      "max": 0.7078
+    },
+    "dice_scar": {
+      "n": 10,
+      "mean": 0.073,
+      "std": 0.1134,
+      "median": 0.0129,
+      "min": 0.0,
+      "max": 0.3059
+    },
+    "dice_rv": {
+      "n": 10,
+      "mean": 0.0,
+      "std": 0.0,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "board_dice_scar": {
+      "n": 10,
+      "mean": 0.073,
+      "std": 0.1134,
+      "median": 0.0129,
+      "min": 0.0,
+      "max": 0.3059
+    },
+    "board_dice_mean": {
+      "n": 10,
+      "mean": 0.3798,
+      "std": 0.0414,
+      "median": 0.3876,
+      "min": 0.3342,
+      "max": 0.4707
+    },
+    "hd95_lv_mm": {
+      "n": 10,
+      "mean": 14.791,
+      "std": 8.2923,
+      "median": 10.73,
+      "min": 4.5,
+      "max": 25.92
+    },
+    "hd95_myo_total_mm": {
+      "n": 10,
+      "mean": 15.8554,
+      "std": 7.5969,
+      "median": 11.556,
+      "min": 8.64,
+      "max": 27.0816
+    },
+    "hd95_scar_mm": {
+      "n": 10,
+      "mean": 46.1577,
+      "std": 13.9286,
+      "median": 49.3743,
+      "min": 26.9833,
+      "max": 61.2809
+    },
+    "hd95_rv_mm": {
+      "n": 0,
+      "mean": null,
+      "std": null,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "hd_lv_mm": {
+      "n": 10,
+      "mean": 20.6613,
+      "std": 9.2654,
+      "median": 18.16,
+      "min": 8.64,
+      "max": 34.56
+    },
+    "hd_myo_total_mm": {
+      "n": 10,
+      "mean": 27.9877,
+      "std": 8.5364,
+      "median": 24.6412,
+      "min": 19.2815,
+      "max": 40.705
+    },
+    "hd_scar_mm": {
+      "n": 10,
+      "mean": 53.1797,
+      "std": 11.6392,
+      "median": 56.4619,
+      "min": 35.3644,
+      "max": 66.4771
+    },
+    "hd_rv_mm": {
+      "n": 0,
+      "mean": null,
+      "std": null,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "asd_lv_mm": {
+      "n": 10,
+      "mean": 4.048,
+      "std": 1.8615,
+      "median": 3.6623,
+      "min": 1.1531,
+      "max": 6.8219
+    },
+    "asd_myo_total_mm": {
+      "n": 10,
+      "mean": 3.4478,
+      "std": 1.3701,
+      "median": 3.02,
+      "min": 2.081,
+      "max": 5.7793
+    },
+    "asd_scar_mm": {
+      "n": 10,
+      "mean": 23.9933,
+      "std": 11.0863,
+      "median": 23.376,
+      "min": 10.5247,
+      "max": 43.2837
+    },
+    "asd_rv_mm": {
+      "n": 0,
+      "mean": null,
+      "std": null,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "myo_volume_abs_error_ml": {
+      "n": 10,
+      "mean": 58.6743,
+      "std": 31.3552,
+      "median": 45.5565,
+      "min": 25.0577,
+      "max": 112.982
+    },
+    "scar_volume_abs_error_ml": {
+      "n": 10,
+      "mean": 15.5271,
+      "std": 14.0611,
+      "median": 11.0188,
+      "min": 0.5375,
+      "max": 49.9047
+    },
+    "scar_volume_rel_error_pct": {
+      "n": 10,
+      "mean": 170.176,
+      "std": 124.2962,
+      "median": 176.3081,
+      "min": 26.4487,
+      "max": 400.0
+    },
+    "scar_mass_rae": {
+      "n": 10,
+      "mean": 1.7018,
+      "std": 1.243,
+      "median": 1.7631,
+      "min": 0.2645,
+      "max": 4.0
+    }
+  },
+  "healthy_false_positives": []
+}

@@ -1,0 +1,15 @@
+{
+    "channel_names": {
+        "0": "LGE_MRI"
+    },
+    "labels": {
+        "background": 0,
+        "LV": 1,
+        "Myo": 2,
+        "MI_Scar": 3,
+        "MVO": 4
+    },
+    "numTraining": 80,
+    "file_ending": ".nii.gz",
+    "overwrite_image_reader_writer": "SimpleITKIO"
+}
