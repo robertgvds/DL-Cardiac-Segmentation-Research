@@ -1,0 +1,200 @@
+{
+  "cohort": "HU-UFJF Zero-Shot (CardioMix 3D Fullres Completo (Exp 08D)) (Raw)",
+  "task_mode": "full_5c",
+  "num_patients": 10,
+  "num_with_scar": 10,
+  "num_healthy": 0,
+  "cmr_multi_miccai2026": {
+    "cmr_multi_dsc_board": 0.4551,
+    "cmr_multi_scar_mass_vpcc": -0.4575,
+    "cmr_multi_scar_mass_rae": 17.1904,
+    "cmr_multi_task2_score": 0.3268
+  },
+  "metrics": {
+    "dice_lv": {
+      "n": 10,
+      "mean": 0.6177,
+      "std": 0.1738,
+      "median": 0.6852,
+      "min": 0.335,
+      "max": 0.8221
+    },
+    "dice_myo_total": {
+      "n": 10,
+      "mean": 0.5595,
+      "std": 0.1018,
+      "median": 0.5969,
+      "min": 0.3963,
+      "max": 0.6911
+    },
+    "dice_myo_healthy": {
+      "n": 10,
+      "mean": 0.5879,
+      "std": 0.0905,
+      "median": 0.5949,
+      "min": 0.4446,
+      "max": 0.6839
+    },
+    "dice_scar": {
+      "n": 10,
+      "mean": 0.0594,
+      "std": 0.0646,
+      "median": 0.0366,
+      "min": 0.0,
+      "max": 0.1905
+    },
+    "dice_rv": {
+      "n": 10,
+      "mean": 0.5555,
+      "std": 0.0941,
+      "median": 0.5595,
+      "min": 0.3932,
+      "max": 0.6694
+    },
+    "board_dice_scar": {
+      "n": 10,
+      "mean": 0.0594,
+      "std": 0.0646,
+      "median": 0.0366,
+      "min": 0.0,
+      "max": 0.1905
+    },
+    "board_dice_mean": {
+      "n": 10,
+      "mean": 0.4551,
+      "std": 0.0799,
+      "median": 0.5056,
+      "min": 0.3123,
+      "max": 0.5206
+    },
+    "hd95_lv_mm": {
+      "n": 10,
+      "mean": 118.6945,
+      "std": 34.3649,
+      "median": 124.3448,
+      "min": 60.0583,
+      "max": 157.417
+    },
+    "hd95_myo_total_mm": {
+      "n": 10,
+      "mean": 94.128,
+      "std": 45.0719,
+      "median": 84.5917,
+      "min": 36.8264,
+      "max": 162.7252
+    },
+    "hd95_scar_mm": {
+      "n": 10,
+      "mean": 88.8021,
+      "std": 49.7756,
+      "median": 68.2965,
+      "min": 31.4827,
+      "max": 173.321
+    },
+    "hd95_rv_mm": {
+      "n": 10,
+      "mean": 155.7442,
+      "std": 40.6656,
+      "median": 152.4116,
+      "min": 86.2917,
+      "max": 236.3132
+    },
+    "hd_lv_mm": {
+      "n": 10,
+      "mean": 175.8946,
+      "std": 22.2759,
+      "median": 172.465,
+      "min": 147.9405,
+      "max": 210.6872
+    },
+    "hd_myo_total_mm": {
+      "n": 10,
+      "mean": 167.9116,
+      "std": 22.6352,
+      "median": 163.1609,
+      "min": 132.0501,
+      "max": 200.7364
+    },
+    "hd_scar_mm": {
+      "n": 10,
+      "mean": 161.71,
+      "std": 26.7801,
+      "median": 161.5143,
+      "min": 99.808,
+      "max": 195.7865
+    },
+    "hd_rv_mm": {
+      "n": 10,
+      "mean": 214.3981,
+      "std": 28.1951,
+      "median": 209.3324,
+      "min": 178.0336,
+      "max": 271.5556
+    },
+    "asd_lv_mm": {
+      "n": 10,
+      "mean": 38.1777,
+      "std": 19.4947,
+      "median": 35.2873,
+      "min": 12.7616,
+      "max": 66.5951
+    },
+    "asd_myo_total_mm": {
+      "n": 10,
+      "mean": 19.0985,
+      "std": 14.0013,
+      "median": 12.6199,
+      "min": 8.4403,
+      "max": 51.0921
+    },
+    "asd_scar_mm": {
+      "n": 10,
+      "mean": 44.4622,
+      "std": 29.0376,
+      "median": 39.386,
+      "min": 12.461,
+      "max": 98.0586
+    },
+    "asd_rv_mm": {
+      "n": 10,
+      "mean": 42.0642,
+      "std": 17.8022,
+      "median": 35.5999,
+      "min": 15.1475,
+      "max": 68.3873
+    },
+    "myo_volume_abs_error_ml": {
+      "n": 10,
+      "mean": 93.3304,
+      "std": 64.6897,
+      "median": 71.784,
+      "min": 26.256,
+      "max": 202.0804
+    },
+    "scar_volume_abs_error_ml": {
+      "n": 10,
+      "mean": 68.2257,
+      "std": 39.6025,
+      "median": 68.6656,
+      "min": 26.19,
+      "max": 147.4011
+    },
+    "scar_volume_rel_error_pct": {
+      "n": 10,
+      "mean": 1719.0427,
+      "std": 2024.626,
+      "median": 959.2453,
+      "min": 72.0654,
+      "max": 6060.4651
+    },
+    "scar_mass_rae": {
+      "n": 10,
+      "mean": 17.1904,
+      "std": 20.2463,
+      "median": 9.5925,
+      "min": 0.7207,
+      "max": 60.6047
+    }
+  },
+  "healthy_false_positives": []
+}

@@ -70,31 +70,46 @@ def parallel_stabilized_mlstm(
     Returns:
         Estado oculto `(B, NH, S, DH)`.
     """
-    bsz, n_heads, seq_len, head_dim = queries.shape
-    dtype, device = queries.dtype, queries.device
+    orig_dtype = queries.dtype
+    device = queries.device
 
-    log_fgates = F.logsigmoid(fgate_preact)
-    log_fgates_cumsum = torch.cat(
-        [
-            torch.zeros((bsz, n_heads, 1, 1), dtype=dtype, device=device),
-            torch.cumsum(log_fgates, dim=-2),
-        ],
-        dim=-2,
-    )
-    rep_cumsum = log_fgates_cumsum.expand(bsz, n_heads, seq_len + 1, seq_len + 1)
-    raw_log_fg = rep_cumsum - rep_cumsum.transpose(-2, -1)
-    log_fg_matrix = torch.where(causal_mask, raw_log_fg[:, :, 1:, 1:], -float("inf"))
+    # Executa mLSTM em FP32 mesmo sob AMP para evitar overflow de exp()/cumsum() em FP16 (>65504)
+    with torch.amp.autocast(device_type=device.type, enabled=False):
+        q = queries.float()
+        k = keys.float()
+        v = values.float()
+        ig = igate_preact.float()
+        fg = fgate_preact.float()
 
-    log_d_matrix = log_fg_matrix + igate_preact.transpose(-2, -1)
-    max_log_d, _ = torch.max(log_d_matrix, dim=-1, keepdim=True)
-    d_matrix = torch.exp(log_d_matrix - max_log_d)
+        bsz, n_heads, seq_len, head_dim = q.shape
+        log_fgates = F.logsigmoid(fg)
+        log_fgates_cumsum = torch.cat(
+            [
+                torch.zeros((bsz, n_heads, 1, 1), dtype=torch.float32, device=device),
+                torch.cumsum(log_fgates, dim=-2),
+            ],
+            dim=-2,
+        )
+        rep_cumsum = log_fgates_cumsum.expand(bsz, n_heads, seq_len + 1, seq_len + 1)
+        raw_log_fg = rep_cumsum - rep_cumsum.transpose(-2, -1)
+        log_fg_matrix = torch.where(causal_mask, raw_log_fg[:, :, 1:, 1:], -float("inf"))
 
-    keys_scaled = keys / math.sqrt(head_dim)
-    qk_matrix = torch.matmul(queries, keys_scaled.transpose(-2, -1))
-    c_matrix = qk_matrix * d_matrix
-    normalizer = torch.maximum(c_matrix.sum(dim=-1, keepdim=True).abs(), torch.exp(-max_log_d))
-    c_norm = c_matrix / (normalizer + eps)
-    return torch.matmul(c_norm, values)
+        log_d_matrix = log_fg_matrix + ig.transpose(-2, -1)
+        max_log_d, _ = torch.max(log_d_matrix, dim=-1, keepdim=True)
+        # Limita max_log_d inferiormente antes de exp(-max_log_d) para estabilidade numérica absoluta
+        d_matrix = torch.exp(log_d_matrix - max_log_d)
+
+        keys_scaled = k / math.sqrt(head_dim)
+        qk_matrix = torch.matmul(q, keys_scaled.transpose(-2, -1))
+        c_matrix = qk_matrix * d_matrix
+        normalizer = torch.maximum(
+            c_matrix.sum(dim=-1, keepdim=True).abs(),
+            torch.exp(torch.clamp(-max_log_d, max=20.0)),
+        )
+        c_norm = c_matrix / (normalizer + eps)
+        out = torch.matmul(c_norm, v)
+
+    return out.to(dtype=orig_dtype)
 
 
 class ResidualLayerNorm(nn.Module):
