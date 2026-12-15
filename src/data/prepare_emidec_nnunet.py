@@ -42,7 +42,7 @@ class EmidecCohortMode(str, Enum):
 
 @dataclass(frozen=True)
 class EmidecDatasetConfig:
-    """Especificação imutável do `Dataset502_EMIDEC_LGE` (5 classes nativas sem VD)."""
+    """Especificação imutável do `Dataset502_EMIDEC_LGE` (5 classes nativas ou 4 classes unificadas)."""
 
     dataset_id: int = 502
     dataset_name: str = "Dataset502_EMIDEC_LGE"
@@ -50,10 +50,18 @@ class EmidecDatasetConfig:
     seed: int = 42
     test_fraction: float = 0.20
     num_folds: int = 5
+    merge_pathology: bool = False
 
     @property
     def labels(self) -> Dict[str, int]:
-        """Mapa canônico de rótulos EMIDEC (`4` = MVO, nunca VD)."""
+        """Mapa canônico de rótulos EMIDEC (`4` = MVO quando separado; `3` = MI+MVO quando unificado)."""
+        if self.merge_pathology:
+            return {
+                "background": 0,
+                "LV": 1,
+                "Myo": 2,
+                "Pathology_Scar": 3,
+            }
         return {
             "background": 0,
             "LV": 1,
@@ -256,6 +264,8 @@ class EmidecNnUNetConverter:
             img_nii = self._save_clean_image(rec.image_path, images_tr / f"{cid}_0000.nii.gz")
             raw_mask, _ = NiftiVolumeIO.load_volume(rec.mask_path, is_mask=True)
             mask = self._validate_emidec_mask(raw_mask, cid)
+            if self.config.merge_pathology:
+                mask = np.where(mask == 4, 3, mask).astype(np.int16)
             NiftiVolumeIO.save_mask_like(
                 mask,
                 img_nii.affine.copy(),
@@ -291,6 +301,7 @@ class EmidecNnUNetConverter:
             "dataset_id": self.config.dataset_id,
             "dataset_name": self.config.dataset_name,
             "cohort_mode": self.cohort_mode.value,
+            "merge_pathology": self.config.merge_pathology,
             "seed": self.config.seed,
             "dry_run": dry_run,
             "num_total_discovered": len(records),
@@ -353,6 +364,11 @@ def build_arg_parser() -> argparse.ArgumentParser:
         default=EmidecCohortMode.ALL_100.value,
         help="`all_100` (67 pat + 33 norm) ou `pathological_only` (somente patológicos no treino).",
     )
+    parser.add_argument(
+        "--merge-pathology",
+        action="store_true",
+        help="Unifica MI (3) + MVO (4) em um único rótulo `Pathology_Scar` (3) no treino (4 classes).",
+    )
     parser.add_argument("--nnunet-preprocessed", type=Path, default=None, help="Diretório `nnUNet_preprocessed` para splits.")
     parser.add_argument("--inject-splits-only", action="store_true", help="Apenas injeta `splits_final.json` já calculado.")
     parser.add_argument("--dry-run", action="store_true", help="Validação rápida com subconjunto mínimo.")
@@ -367,6 +383,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         input_dir=args.input_dir.resolve(),
         nnunet_raw_dir=args.nnunet_raw.resolve(),
         cohort_mode=EmidecCohortMode(args.cohort_mode),
+        config=EmidecDatasetConfig(merge_pathology=bool(args.merge_pathology)),
     )
     if not args.inject_splits_only:
         converter.build_raw_dataset(dry_run=args.dry_run)

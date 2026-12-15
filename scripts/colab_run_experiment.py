@@ -37,13 +37,14 @@ class ColabExperimentSpec:
     """Especificação imutável de um experimento executável no Google Colab."""
 
     key: str
-    runner_kind: str  # "cmr" ou "emidec"
+    runner_kind: str  # "cmr", "emidec" ou "hu_coft"
     exp_key: str
     model_display_name: str
     trainer: str
     configuration: str
     datasets: Tuple[str, ...]
     cohort_mode: str = "all_100"
+    merge_pathology: bool = False
     install_cardiomix_trainers: bool = True
 
 
@@ -86,6 +87,26 @@ EXPERIMENT_SPECS: Dict[str, ColabExperimentSpec] = {
         cohort_mode="all_100",
         datasets=("emidec-lge-sax", "cmr-multi-lge-sax", "hu-ufjf-lge-sax"),
     ),
+    "exp10d_emidec_all100_4c_2d": ColabExperimentSpec(
+        key="exp10d_emidec_all100_4c_2d",
+        runner_kind="emidec",
+        exp_key="exp10d_emidec_all100_4c_cardiomix_2d",
+        model_display_name="CardioMix 2D EMIDEC-100 4c Unificado (Exp 10D)",
+        trainer="nnUNetTrainerCardioMixBot_250epochs",
+        configuration="2d",
+        cohort_mode="all_100",
+        merge_pathology=True,
+        datasets=("emidec-lge-sax", "cmr-multi-lge-sax", "hu-ufjf-lge-sax"),
+    ),
+    "exp12_hu_co_finetune_cardiomix_sw_2d": ColabExperimentSpec(
+        key="exp12_hu_co_finetune_cardiomix_sw_2d",
+        runner_kind="hu_coft",
+        exp_key="exp12_hu_co_finetune_cardiomix_sw_2d",
+        model_display_name="CardioMix 2D Scar-Weighted Co-FT HU 4x+CMR (Exp 12)",
+        trainer="nnUNetTrainerCardioMixScarWeighted_60epochs_FT",
+        configuration="2d",
+        datasets=("cmr-multi-lge-sax", "hu-ufjf-lge-sax"),
+    ),
 }
 
 
@@ -123,6 +144,11 @@ class ColabExperimentLauncher:
         self.output_root.mkdir(parents=True, exist_ok=True)
 
         self._run_cmd(["git", "clone", "--depth", "1", "--branch", self.branch, REPO_URL, str(self.repo_dir)])
+        overlay_tar = Path("/content/code_overlay.tar.gz")
+        if overlay_tar.is_file():
+            LOGGER.info("Aplicando overlay local de código %s sobre %s", overlay_tar, self.repo_dir)
+            with tarfile.open(overlay_tar, "r:gz") as tf:
+                tf.extractall(path=self.repo_dir)
         self._run_cmd([sys.executable, "-m", "pip", "install", "-q", "nnunetv2", "nibabel", "kaggle"])
         subprocess.run(["nvidia-smi"], check=False)
 
@@ -176,6 +202,7 @@ class ColabExperimentLauncher:
                 exp_key=self.spec.exp_key,
                 model_display_name=self.spec.model_display_name,
                 cohort_mode=self.spec.cohort_mode,
+                merge_pathology=self.spec.merge_pathology,
                 trainer=self.spec.trainer,
                 configuration=self.spec.configuration,
                 install_cardiomix_trainers=self.spec.install_cardiomix_trainers,
@@ -187,6 +214,24 @@ class ColabExperimentLauncher:
                 working_dir=self.output_root,
             )
             KaggleEmidecExperimentRunner(config=cfg, repo_dir=self.repo_dir).run()
+        elif self.spec.runner_kind == "hu_coft":
+            from src.nnunet_extensions.colab_hu_co_finetune_runner import (
+                HuCoFinetuneConfig,
+                HuCoFinetuneExperimentRunner,
+            )
+
+            cfg = HuCoFinetuneConfig(
+                exp_key=self.spec.exp_key,
+                model_display_name=self.spec.model_display_name,
+                trainer=self.spec.trainer,
+                configuration=self.spec.configuration,
+                kaggle_owner=self.kaggle_owner,
+                num_da_workers=self.num_da_workers,
+                kaggle_input_root=self.input_root,
+                scratch_dir=self.scratch_root / "work",
+                working_dir=self.output_root,
+            )
+            HuCoFinetuneExperimentRunner(config=cfg, repo_dir=self.repo_dir).run()
         else:
             from src.nnunet_extensions.kaggle_cardiomix_runner import (
                 CardioMixKaggleConfig,

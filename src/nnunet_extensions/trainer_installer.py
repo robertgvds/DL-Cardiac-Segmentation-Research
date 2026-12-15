@@ -103,6 +103,7 @@ class _BaseUxLSTMBotTrainer(nnUNetTrainer):
     """Base com bottleneck bidirecional UxLSTM e assinatura exata exigida pela nnU-Net v2."""
 
     target_num_epochs: int = 250
+    target_initial_lr: float = 1e-2
 
     def __init__(
         self,
@@ -114,6 +115,7 @@ class _BaseUxLSTMBotTrainer(nnUNetTrainer):
     ):
         super().__init__(plans, configuration, fold, dataset_json, device=device)
         self.num_epochs = int(self.target_num_epochs)
+        self.initial_lr = float(self.target_initial_lr)
 
     @staticmethod
     def build_network_architecture(*args, **kwargs) -> nn.Module:
@@ -314,13 +316,14 @@ class _BaseCardioMixScarWeightedTrainer(_BaseCardioMixBotTrainer):
         )
 '''
 
-    TRAINER_SPECS: Dict[str, Tuple[str, int]] = {
-        "nnUNetTrainerUxLSTMBot_250epochs": ("_BaseUxLSTMBotTrainer", 250),
-        "nnUNetTrainerCardioMixBot_250epochs": ("_BaseCardioMixBotTrainer", 250),
-        "nnUNetTrainerCardioMixScarWeighted_250epochs": ("_BaseCardioMixScarWeightedTrainer", 250),
-        "nnUNetTrainerUxLSTMBot_5epochs": ("_BaseUxLSTMBotTrainer", 5),
-        "nnUNetTrainerCardioMixBot_5epochs": ("_BaseCardioMixBotTrainer", 5),
-        "nnUNetTrainerCardioMixScarWeighted_5epochs": ("_BaseCardioMixScarWeightedTrainer", 5),
+    TRAINER_SPECS: Dict[str, Tuple[str, int, float]] = {
+        "nnUNetTrainerUxLSTMBot_250epochs": ("_BaseUxLSTMBotTrainer", 250, 1e-2),
+        "nnUNetTrainerCardioMixBot_250epochs": ("_BaseCardioMixBotTrainer", 250, 1e-2),
+        "nnUNetTrainerCardioMixScarWeighted_250epochs": ("_BaseCardioMixScarWeightedTrainer", 250, 1e-2),
+        "nnUNetTrainerCardioMixScarWeighted_60epochs_FT": ("_BaseCardioMixScarWeightedTrainer", 60, 1e-3),
+        "nnUNetTrainerUxLSTMBot_5epochs": ("_BaseUxLSTMBotTrainer", 5, 1e-2),
+        "nnUNetTrainerCardioMixBot_5epochs": ("_BaseCardioMixBotTrainer", 5, 1e-2),
+        "nnUNetTrainerCardioMixScarWeighted_5epochs": ("_BaseCardioMixScarWeightedTrainer", 5, 1e-2),
     }
 
     @classmethod
@@ -336,12 +339,13 @@ class _BaseCardioMixScarWeightedTrainer(_BaseCardioMixBotTrainer):
         base_file = variants_dir / "_cardiomix_base.py"
         base_file.write_text(cls.BASE_MODULE_SOURCE.format(repo_root=str(repo_root.resolve())), encoding="utf-8")
 
-        for trainer_name, (base_cls, epochs) in cls.TRAINER_SPECS.items():
+        for trainer_name, (base_cls, epochs, init_lr) in cls.TRAINER_SPECS.items():
             wrapper_src = (
                 f'"""Wrapper registrável para {trainer_name}."""\n'
                 f"from nnunetv2.training.nnUNetTrainer.variants.cardiomix._cardiomix_base import {base_cls}\n\n\n"
                 f"class {trainer_name}({base_cls}):\n"
                 f"    target_num_epochs: int = {epochs}\n"
+                f"    target_initial_lr: float = {init_lr}\n"
             )
             (variants_dir / f"{trainer_name}.py").write_text(wrapper_src, encoding="utf-8")
 

@@ -1,0 +1,253 @@
+{
+  "cohort": "EMIDEC Test Raw (CardioMix 2D EMIDEC-100 4c Unificado (Exp 10D))",
+  "num_patients": 20,
+  "num_pathological": 13,
+  "num_with_mi": 13,
+  "num_with_mvo": 7,
+  "num_normal": 7,
+  "emidec_aggregates": {
+    "mi_mass_vpcc": 0.9106,
+    "pathology_mass_vpcc": 0.9058,
+    "healthy_cases_with_fp": 5,
+    "healthy_fp_rate_pct": 71.43,
+    "healthy_fp_mean_ml": 0.3337,
+    "healthy_fp_max_ml": 0.7444
+  },
+  "metrics": {
+    "dice_lv": {
+      "n": 20,
+      "mean": 0.9355,
+      "std": 0.0195,
+      "median": 0.939,
+      "min": 0.9001,
+      "max": 0.9655
+    },
+    "dice_myo_total": {
+      "n": 20,
+      "mean": 0.8431,
+      "std": 0.0462,
+      "median": 0.8599,
+      "min": 0.7468,
+      "max": 0.9066
+    },
+    "dice_myo_healthy": {
+      "n": 20,
+      "mean": 0.8266,
+      "std": 0.0542,
+      "median": 0.8468,
+      "min": 0.7222,
+      "max": 0.9066
+    },
+    "dice_mi": {
+      "n": 13,
+      "mean": 0.5235,
+      "std": 0.1438,
+      "median": 0.5773,
+      "min": 0.227,
+      "max": 0.7252
+    },
+    "dice_mvo": {
+      "n": 7,
+      "mean": 0.0,
+      "std": 0.0,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "dice_pathology_combined": {
+      "n": 13,
+      "mean": 0.5401,
+      "std": 0.1511,
+      "median": 0.5781,
+      "min": 0.227,
+      "max": 0.7252
+    },
+    "board_dice_mi": {
+      "n": 20,
+      "mean": 0.4403,
+      "std": 0.319,
+      "median": 0.5313,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "board_dice_mvo": {
+      "n": 20,
+      "mean": 0.65,
+      "std": 0.4894,
+      "median": 1.0,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "board_dice_pathology": {
+      "n": 20,
+      "mean": 0.4511,
+      "std": 0.3242,
+      "median": 0.5711,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "hd95_myo_total_mm": {
+      "n": 20,
+      "mean": 2.5618,
+      "std": 0.7598,
+      "median": 2.3984,
+      "min": 1.4844,
+      "max": 4.1248
+    },
+    "hd95_mi_mm": {
+      "n": 13,
+      "mean": 12.8523,
+      "std": 6.9111,
+      "median": 10.9152,
+      "min": 5.4688,
+      "max": 26.1434
+    },
+    "hd95_pathology_mm": {
+      "n": 13,
+      "mean": 12.8431,
+      "std": 6.9073,
+      "median": 10.9152,
+      "min": 5.4688,
+      "max": 26.1434
+    },
+    "asd_myo_total_mm": {
+      "n": 20,
+      "mean": 0.6213,
+      "std": 0.2447,
+      "median": 0.555,
+      "min": 0.3969,
+      "max": 1.2245
+    },
+    "asd_mi_mm": {
+      "n": 13,
+      "mean": 2.9899,
+      "std": 1.8276,
+      "median": 2.3672,
+      "min": 1.3345,
+      "max": 7.9891
+    },
+    "asd_pathology_mm": {
+      "n": 13,
+      "mean": 2.956,
+      "std": 1.8354,
+      "median": 2.3384,
+      "min": 1.3548,
+      "max": 7.9891
+    },
+    "avd_myo_ml": {
+      "n": 20,
+      "mean": 7.0455,
+      "std": 5.7635,
+      "median": 5.5684,
+      "min": 0.0213,
+      "max": 17.1987
+    },
+    "avd_mi_ml": {
+      "n": 20,
+      "mean": 3.8106,
+      "std": 4.9347,
+      "median": 0.7384,
+      "min": 0.0,
+      "max": 16.1499
+    },
+    "avdr_mi_pct": {
+      "n": 20,
+      "mean": 2.8609,
+      "std": 3.3654,
+      "median": 0.8791,
+      "min": 0.0,
+      "max": 11.0869
+    },
+    "avd_mvo_ml": {
+      "n": 20,
+      "mean": 0.6545,
+      "std": 1.3528,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 4.8588
+    },
+    "avdr_mvo_pct": {
+      "n": 20,
+      "mean": 0.5793,
+      "std": 1.1946,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 3.9844
+    },
+    "avd_pathology_ml": {
+      "n": 20,
+      "mean": 4.298,
+      "std": 5.3288,
+      "median": 1.5834,
+      "min": 0.0,
+      "max": 17.2501
+    },
+    "avdr_pathology_pct": {
+      "n": 20,
+      "mean": 3.282,
+      "std": 3.5186,
+      "median": 1.9096,
+      "min": 0.0,
+      "max": 11.0869
+    },
+    "pathology_mass_rae": {
+      "n": 13,
+      "mean": 0.2831,
+      "std": 0.2228,
+      "median": 0.2137,
+      "min": 0.0186,
+      "max": 0.797
+    }
+  },
+  "healthy_false_positives": [
+    {
+      "patient_id": "EMIDEC_Case_N013",
+      "fp_mi_voxels": 0,
+      "fp_mvo_voxels": 0,
+      "fp_pathology_voxels": 0,
+      "fp_pathology_ml": 0.0
+    },
+    {
+      "patient_id": "EMIDEC_Case_N020",
+      "fp_mi_voxels": 9,
+      "fp_mvo_voxels": 0,
+      "fp_pathology_voxels": 9,
+      "fp_pathology_ml": 0.1914
+    },
+    {
+      "patient_id": "EMIDEC_Case_N024",
+      "fp_mi_voxels": 7,
+      "fp_mvo_voxels": 0,
+      "fp_pathology_voxels": 7,
+      "fp_pathology_ml": 0.1489
+    },
+    {
+      "patient_id": "EMIDEC_Case_N037",
+      "fp_mi_voxels": 0,
+      "fp_mvo_voxels": 0,
+      "fp_pathology_voxels": 0,
+      "fp_pathology_ml": 0.0
+    },
+    {
+      "patient_id": "EMIDEC_Case_N040",
+      "fp_mi_voxels": 35,
+      "fp_mvo_voxels": 0,
+      "fp_pathology_voxels": 35,
+      "fp_pathology_ml": 0.7444
+    },
+    {
+      "patient_id": "EMIDEC_Case_N054",
+      "fp_mi_voxels": 25,
+      "fp_mvo_voxels": 0,
+      "fp_pathology_voxels": 25,
+      "fp_pathology_ml": 0.5317
+    },
+    {
+      "patient_id": "EMIDEC_Case_N065",
+      "fp_mi_voxels": 28,
+      "fp_mvo_voxels": 0,
+      "fp_pathology_voxels": 28,
+      "fp_pathology_ml": 0.7198
+    }
+  ]
+}

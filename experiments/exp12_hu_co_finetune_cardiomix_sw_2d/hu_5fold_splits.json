@@ -1,0 +1,82 @@
+[
+  {
+    "train": [
+      "patient_1",
+      "patient_10",
+      "patient_18",
+      "patient_19",
+      "patient_2",
+      "patient_3",
+      "patient_5",
+      "patient_9"
+    ],
+    "test_oof": [
+      "patient_6",
+      "patient_7"
+    ]
+  },
+  {
+    "train": [
+      "patient_1",
+      "patient_10",
+      "patient_18",
+      "patient_2",
+      "patient_5",
+      "patient_6",
+      "patient_7",
+      "patient_9"
+    ],
+    "test_oof": [
+      "patient_19",
+      "patient_3"
+    ]
+  },
+  {
+    "train": [
+      "patient_1",
+      "patient_18",
+      "patient_19",
+      "patient_2",
+      "patient_3",
+      "patient_6",
+      "patient_7",
+      "patient_9"
+    ],
+    "test_oof": [
+      "patient_10",
+      "patient_5"
+    ]
+  },
+  {
+    "train": [
+      "patient_1",
+      "patient_10",
+      "patient_19",
+      "patient_3",
+      "patient_5",
+      "patient_6",
+      "patient_7",
+      "patient_9"
+    ],
+    "test_oof": [
+      "patient_18",
+      "patient_2"
+    ]
+  },
+  {
+    "train": [
+      "patient_10",
+      "patient_18",
+      "patient_19",
+      "patient_2",
+      "patient_3",
+      "patient_5",
+      "patient_6",
+      "patient_7"
+    ],
+    "test_oof": [
+      "patient_1",
+      "patient_9"
+    ]
+  }
+]

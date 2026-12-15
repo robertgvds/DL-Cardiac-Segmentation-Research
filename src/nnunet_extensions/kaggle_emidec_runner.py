@@ -41,6 +41,7 @@ class EmidecKaggleConfig:
     exp_key: str
     model_display_name: str
     cohort_mode: str = EmidecCohortMode.ALL_100.value
+    merge_pathology: bool = False
     trainer: str = "nnUNetTrainerCardioMixBot_250epochs"
     configuration: str = "2d"
     install_cardiomix_trainers: bool = True
@@ -138,7 +139,7 @@ class KaggleEmidecExperimentRunner:
 
                 probs = np.load(str(npz_path))["probabilities"]
                 mi_prob = probs[3]
-                pat_prob = probs[3] + probs[4]
+                pat_prob = (probs[3] + probs[4]) if probs.shape[0] > 4 else probs[3]
                 if mi_prob.shape != gt.shape and mi_prob.T.shape == gt.shape:
                     mi_prob = mi_prob.T
                     pat_prob = pat_prob.T
@@ -350,21 +351,21 @@ class KaggleEmidecExperimentRunner:
         preds_post = self.config.scratch_dir / "preds_emidec_post"
         preds_raw.mkdir(parents=True, exist_ok=True)
 
-        # 1. Converte EMIDEC para Dataset502_EMIDEC_LGE (all_100 ou pathological_only)
-        self._run_cmd(
-            [
-                sys.executable,
-                "-m",
-                "src.data.prepare_emidec_nnunet",
-                "--input-dir",
-                str(emidec_dir),
-                "--nnunet-raw",
-                str(self.nnunet_raw),
-                "--cohort-mode",
-                self.config.cohort_mode,
-            ],
-            cwd=self.repo_dir,
-        )
+        # 1. Converte EMIDEC para Dataset502_EMIDEC_LGE (all_100 ou pathological_only; 5c ou 4c unificado)
+        prep_cmd = [
+            sys.executable,
+            "-m",
+            "src.data.prepare_emidec_nnunet",
+            "--input-dir",
+            str(emidec_dir),
+            "--nnunet-raw",
+            str(self.nnunet_raw),
+            "--cohort-mode",
+            self.config.cohort_mode,
+        ]
+        if self.config.merge_pathology:
+            prep_cmd.append("--merge-pathology")
+        self._run_cmd(prep_cmd, cwd=self.repo_dir)
 
         # 2. Planejamento e pré-processamento padrão
         self._run_cmd(
