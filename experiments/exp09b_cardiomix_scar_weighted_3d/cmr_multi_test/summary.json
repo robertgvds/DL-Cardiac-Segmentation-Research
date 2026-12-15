@@ -1,0 +1,211 @@
+{
+  "cohort": "CMR-MULTI Test (CardioMix 3D Scar-Weighted (Exp 09B))",
+  "task_mode": "full_5c",
+  "num_patients": 7,
+  "num_with_scar": 5,
+  "num_healthy": 2,
+  "cmr_multi_miccai2026": {
+    "cmr_multi_dsc_board": 0.7036,
+    "cmr_multi_scar_mass_vpcc": 0.6167,
+    "cmr_multi_scar_mass_rae": 0.364,
+    "cmr_multi_task2_score": 0.695
+  },
+  "metrics": {
+    "dice_lv": {
+      "n": 7,
+      "mean": 0.8922,
+      "std": 0.0382,
+      "median": 0.8986,
+      "min": 0.8341,
+      "max": 0.9515
+    },
+    "dice_myo_total": {
+      "n": 7,
+      "mean": 0.7938,
+      "std": 0.0382,
+      "median": 0.804,
+      "min": 0.744,
+      "max": 0.8459
+    },
+    "dice_myo_healthy": {
+      "n": 7,
+      "mean": 0.7769,
+      "std": 0.0511,
+      "median": 0.7798,
+      "min": 0.6794,
+      "max": 0.8439
+    },
+    "dice_scar": {
+      "n": 5,
+      "mean": 0.5077,
+      "std": 0.0814,
+      "median": 0.4902,
+      "min": 0.3932,
+      "max": 0.5923
+    },
+    "dice_rv": {
+      "n": 7,
+      "mean": 0.7828,
+      "std": 0.0468,
+      "median": 0.7969,
+      "min": 0.6891,
+      "max": 0.8196
+    },
+    "board_dice_scar": {
+      "n": 7,
+      "mean": 0.3626,
+      "std": 0.2565,
+      "median": 0.4822,
+      "min": 0.0,
+      "max": 0.5923
+    },
+    "board_dice_mean": {
+      "n": 7,
+      "mean": 0.7036,
+      "std": 0.0499,
+      "median": 0.7244,
+      "min": 0.644,
+      "max": 0.7645
+    },
+    "hd95_lv_mm": {
+      "n": 7,
+      "mean": 5.9419,
+      "std": 3.6416,
+      "median": 4.2706,
+      "min": 1.4005,
+      "max": 10.0
+    },
+    "hd95_myo_total_mm": {
+      "n": 7,
+      "mean": 4.698,
+      "std": 2.5224,
+      "median": 4.1407,
+      "min": 2.4837,
+      "max": 10.0
+    },
+    "hd95_scar_mm": {
+      "n": 5,
+      "mean": 13.5302,
+      "std": 6.5492,
+      "median": 12.7444,
+      "min": 6.5844,
+      "max": 23.145
+    },
+    "hd95_rv_mm": {
+      "n": 7,
+      "mean": 11.2143,
+      "std": 3.9143,
+      "median": 10.0,
+      "min": 8.5,
+      "max": 20.0001
+    },
+    "hd_lv_mm": {
+      "n": 7,
+      "mean": 14.841,
+      "std": 8.8964,
+      "median": 12.9054,
+      "min": 5.8297,
+      "max": 30.9092
+    },
+    "hd_myo_total_mm": {
+      "n": 7,
+      "mean": 15.1922,
+      "std": 10.3045,
+      "median": 10.6535,
+      "min": 8.552,
+      "max": 38.0024
+    },
+    "hd_scar_mm": {
+      "n": 5,
+      "mean": 41.1013,
+      "std": 8.661,
+      "median": 39.8566,
+      "min": 30.3355,
+      "max": 54.54
+    },
+    "hd_rv_mm": {
+      "n": 7,
+      "mean": 20.1141,
+      "std": 5.7972,
+      "median": 19.2565,
+      "min": 14.0001,
+      "max": 32.0724
+    },
+    "asd_lv_mm": {
+      "n": 7,
+      "mean": 1.1521,
+      "std": 0.7676,
+      "median": 0.8754,
+      "min": 0.2297,
+      "max": 2.2632
+    },
+    "asd_myo_total_mm": {
+      "n": 7,
+      "mean": 0.9946,
+      "std": 0.453,
+      "median": 0.8707,
+      "min": 0.5712,
+      "max": 1.8905
+    },
+    "asd_scar_mm": {
+      "n": 5,
+      "mean": 3.3378,
+      "std": 1.5095,
+      "median": 3.3859,
+      "min": 1.7143,
+      "max": 4.8796
+    },
+    "asd_rv_mm": {
+      "n": 7,
+      "mean": 2.0134,
+      "std": 0.4315,
+      "median": 2.0597,
+      "min": 1.4545,
+      "max": 2.6067
+    },
+    "myo_volume_abs_error_ml": {
+      "n": 7,
+      "mean": 15.492,
+      "std": 6.2469,
+      "median": 15.5492,
+      "min": 4.6799,
+      "max": 23.458
+    },
+    "scar_volume_abs_error_ml": {
+      "n": 7,
+      "mean": 12.7606,
+      "std": 17.2198,
+      "median": 7.1775,
+      "min": 0.4783,
+      "max": 49.1965
+    },
+    "scar_volume_rel_error_pct": {
+      "n": 5,
+      "mean": 36.4018,
+      "std": 20.9892,
+      "median": 38.4827,
+      "min": 5.6394,
+      "max": 64.214
+    },
+    "scar_mass_rae": {
+      "n": 5,
+      "mean": 0.364,
+      "std": 0.2099,
+      "median": 0.3848,
+      "min": 0.0564,
+      "max": 0.6421
+    }
+  },
+  "healthy_false_positives": [
+    {
+      "patient_id": "LGE_SAX_005",
+      "fp_voxels": 139,
+      "fp_volume_ml": 0.5589
+    },
+    {
+      "patient_id": "LGE_SAX_008",
+      "fp_voxels": 97,
+      "fp_volume_ml": 0.4783
+    }
+  ]
+}
